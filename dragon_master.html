@@ -1728,6 +1728,7 @@
       align-items: center;
       gap: 60px;
       position: relative;
+      overflow-x: clip;
     }
     .hero::before {
       content: "";
@@ -2617,11 +2618,29 @@
       .dragon { width: 270px; height: 270px; }
       .video-grid { grid-template-columns: 1fr 1fr; }
       .about-inner { grid-template-columns: 1fr; gap: 30px; }
+      .nav { width: calc(100% - 32px); padding-right: 16px; padding-left: 16px; }
+      .nav-links { gap: clamp(8px, 1.8vw, 18px); }
+      .account-trigger { max-width: 170px; }
+    }
+    @media (max-width: 760px) {
+      .nav-links > a:not(.btn),
+      .nav-links .btn-primary { display: none; }
+      .nav-links { gap: 8px; }
     }
     @media (max-width: 620px) {
+      html,
+      body { overflow-x: hidden; }
       .page-scrollbar { right: 3px; width: 9px; }
       .page-scroll-thumb { left: 1px; width: 5px; }
-      body { padding-bottom: calc(100px + env(safe-area-inset-bottom)); }
+      body {
+        padding-bottom: calc(100px + env(safe-area-inset-bottom));
+      }
+      .ambient-video-canvas,
+      .fx-canvas { display: none; }
+      .ambient-orb,
+      .creator-photo-wrap,
+      .bottom-nav,
+      .bottom-nav::before { animation: none; }
       .nav {
         width: calc(100% - 20px);
         height: 64px;
@@ -2645,23 +2664,27 @@
       .theme-toggle { width: 82px; height: 42px; padding: 4px; }
       .settings-open { width: 38px; height: 38px; }
       .btn { touch-action: manipulation; }
-      .hero { min-height: auto; padding: 44px 18px 56px; gap: 30px; }
-      h1 { font-size: clamp(54px, 16vw, 68px); letter-spacing: -2px; }
-      .hero-copy { font-size: 14px; }
-      .actions { flex-wrap: wrap; gap: 12px; }
-      .hero-art { min-height: 310px; }
+      .hero { min-height: auto; padding: 36px 16px 48px; gap: 24px; }
+      h1 { max-width: 100%; font-size: clamp(52px, 15.5vw, 68px); line-height: .82; letter-spacing: -2px; }
+      .hero-copy { margin: 22px 0 26px; font-size: 15px; line-height: 1.65; }
+      .actions { width: 100%; flex-wrap: wrap; gap: 10px; }
+      .actions .btn { flex: 1 1 150px; min-height: 48px; height: 48px; }
+      .hero-art { min-height: 290px; }
       .art-ring { width: min(300px, calc(100vw - 56px)); height: auto; aspect-ratio: 1; }
       .dragon { width: min(235px, calc(100vw - 110px)); height: auto; aspect-ratio: 1; }
-      .section { padding: 54px 18px; }
-      .section-head h2 { font-size: 42px; }
-      .section-head { gap: 14px; }
+      .section { padding: 44px 16px; }
+      .section-head h2 { font-size: 38px; }
+      .section-head { gap: 10px; }
       .section-head > a { flex: 0 0 auto; }
       .tutorial-files-panel { align-items: flex-start; flex-direction: column; }
+      .tutorial-files-panel .btn { width: 100%; }
       .video-grid { grid-template-columns: 1fr; }
       .video-info { padding: 16px; }
       .video-info h3 { min-height: 0; font-size: 24px; }
       .about-inner { padding: 30px 22px; border-radius: 14px; }
       .about h2 { font-size: 50px; }
+      .about-social-links { flex-direction: column; }
+      .about-social-links .btn { width: 100%; }
       .creator-card { gap: 18px; padding: 22px 18px; }
       .creator-photo-wrap { width: 86px; height: 86px; }
       .creator-card h2 { font-size: 32px; }
@@ -2669,8 +2692,9 @@
       .bottom-nav {
         bottom: calc(8px + env(safe-area-inset-bottom));
         width: calc(100% - 20px);
-        min-height: 66px;
-        border-radius: 20px;
+        min-height: 64px;
+        padding: 6px;
+        border-radius: 18px;
       }
       .bottom-link { gap: 3px; font-size: 9px; }
       .bottom-link svg { width: 19px; height: 19px; }
@@ -2679,6 +2703,26 @@
       .video-player-frame { border-radius: 8px; }
       .account-dialog { padding: 24px 20px; }
       footer { flex-direction: column; gap: 8px; padding: 24px 18px 120px; }
+    }
+    @media (max-width: 420px) {
+      .brand > span:last-child { display: none; }
+      .nav-links { margin-left: auto; }
+      .theme-toggle { width: 72px; }
+      .settings-open { margin-left: 2px; }
+      .account-trigger {
+        width: 42px;
+        min-width: 42px;
+        max-width: 42px;
+        justify-content: center;
+        padding: 4px;
+      }
+      .account-trigger img { width: 32px; height: 32px; }
+      .account-trigger-copy { display: none; }
+      .creator-card { align-items: flex-start; flex-direction: column; }
+      .creator-photo-wrap { width: 80px; height: 80px; }
+      .section-head { align-items: flex-end; }
+      .section-head h2 { font-size: 36px; }
+      .section-head > a { margin-bottom: 4px; font-size: 11px; }
     }
     @media (max-width: 360px) {
       .nav { padding: 0 9px; }
@@ -3347,6 +3391,7 @@
     <span>Gameplay · Shorts · Edits · Tutorials
         
     </span>
+    <a class="footer-telegram" href="admin-control.html">Admin control</a>
     <a class="footer-telegram" href="https://t.me/Dra5Z" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
   </footer>
   <nav class="bottom-nav" aria-label="Quick navigation">
@@ -3398,6 +3443,7 @@
     const wallpaperDataPattern = /^data:image\/(?:png|jpeg|webp|gif);base64,[A-Za-z0-9+/]+={0,2}$/;
     const themeNames = ['dark', 'light', 'ocean', 'forest', 'sunset', 'crimson'];
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isMobileLayout = window.matchMedia('(max-width: 620px)').matches;
     let themeDragStartX = 0;
     let themeDragStartPosition = 0;
     let themeDragging = false;
@@ -3936,7 +3982,7 @@
     window.addEventListener('load', requestPageScrollbarUpdate, { once: true });
     requestPageScrollbarUpdate();
 
-    if (!reduceMotion) {
+    if (!reduceMotion && !isMobileLayout) {
       const ambientCanvas = document.querySelector('#ambient-video-canvas');
       const ambientContext = ambientCanvas.getContext('2d');
       if (!ambientContext) {
@@ -3946,6 +3992,7 @@
         let ambientWidth = 0;
         let ambientHeight = 0;
         let ambientFrame = 0;
+        let lastAmbientFrame = 0;
         const isSmallScreen = window.matchMedia('(max-width: 620px)').matches;
         const emberCount = isSmallScreen ? 14 : 28;
 
@@ -3980,12 +4027,18 @@
         resizeAmbientCanvas();
         window.addEventListener('resize', resizeAmbientCanvas, { passive: true });
 
-        function drawAmbientVideoFrame() {
+        function drawAmbientVideoFrame(timestamp) {
           ambientFrame = 0;
           if (document.hidden || document.documentElement.dataset.effects === 'off') {
             ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
             return;
           }
+
+          if (timestamp - lastAmbientFrame < 1000 / 30) {
+            ambientFrame = requestAnimationFrame(drawAmbientVideoFrame);
+            return;
+          }
+          lastAmbientFrame = timestamp;
 
           ambientContext.clearRect(0, 0, ambientWidth, ambientHeight);
           const lightTheme = document.documentElement.dataset.theme === 'light';
@@ -4037,12 +4090,22 @@
       }
     }
 
+    let pointerEffectsFrame = 0;
+    let pointerEffectsX = 0;
+    let pointerEffectsY = 0;
     window.addEventListener('pointermove', (event) => {
-      document.body.style.setProperty('--mouse-x', `${event.clientX}px`);
-      document.body.style.setProperty('--mouse-y', `${event.clientY}px`);
-    });
+      if (event.pointerType === 'touch') return;
+      pointerEffectsX = event.clientX;
+      pointerEffectsY = event.clientY;
+      if (pointerEffectsFrame) return;
+      pointerEffectsFrame = requestAnimationFrame(() => {
+        pointerEffectsFrame = 0;
+        document.body.style.setProperty('--mouse-x', `${pointerEffectsX}px`);
+        document.body.style.setProperty('--mouse-y', `${pointerEffectsY}px`);
+      });
+    }, { passive: true });
 
-    if (!reduceMotion) {
+    if (!reduceMotion && !isMobileLayout) {
       const fxCanvas = document.querySelector('#fx-canvas');
       const fxContext = fxCanvas.getContext('2d');
       const sparks = [];
@@ -4051,7 +4114,7 @@
       let fxFrame = 0;
 
       function resizeFxCanvas() {
-        const scale = Math.min(window.devicePixelRatio || 1, 2);
+        const scale = Math.min(window.devicePixelRatio || 1, 1.5);
         canvasWidth = window.innerWidth;
         canvasHeight = window.innerHeight;
         fxCanvas.width = canvasWidth * scale;
@@ -4074,6 +4137,7 @@
             gold: Math.random() > .45
           });
         }
+        syncFxAnimation();
       }
 
       window.addEventListener('resize', resizeFxCanvas);
@@ -4119,7 +4183,7 @@
           fxContext.fill();
         }
         fxContext.shadowBlur = 0;
-        fxFrame = requestAnimationFrame(drawFx);
+        if (sparks.length) fxFrame = requestAnimationFrame(drawFx);
       }
       function syncFxAnimation() {
         if (document.hidden || document.documentElement.dataset.effects === 'off') {
@@ -4128,7 +4192,7 @@
           fxContext.clearRect(0, 0, canvasWidth, canvasHeight);
           return;
         }
-        if (!fxFrame) fxFrame = requestAnimationFrame(drawFx);
+        if (sparks.length && !fxFrame) fxFrame = requestAnimationFrame(drawFx);
       }
       document.addEventListener('visibilitychange', syncFxAnimation);
       window.addEventListener('dragon-master-effects-change', syncFxAnimation);
@@ -4510,14 +4574,15 @@
     import {
       addDoc,
       collection,
+      doc,
+      getDoc,
       getFirestore,
       limit,
       onSnapshot,
       orderBy,
       query,
       serverTimestamp,
-      setDoc,
-      doc
+      setDoc
     } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js';
 
     const configured = firebaseConfigured;
@@ -4562,7 +4627,10 @@
     let auth = null;
     let db = null;
     let currentUser = null;
+    let accountCanAccessWebsite = false;
     let stopHistoryListener = null;
+    let stopAccountAccessListener = null;
+    let stopSettingsListener = null;
     function showAccountMessage(message, state = 'info') {
       accountMessage.textContent = message;
       accountMessage.dataset.state = state;
@@ -4617,6 +4685,7 @@
         'auth/wrong-password': 'The password is incorrect. Try again or reset your password.',
         'auth/too-many-requests': 'Too many attempts. Wait a little and try again.',
         'auth/network-request-failed': 'Network error. Check your connection and try again.',
+        'auth/unauthorized-domain': 'This website address is not authorized in Firebase. Use localhost or add this domain under Firebase Authentication → Settings → Authorized domains.',
         'auth/operation-not-allowed': 'Email/password accounts are not enabled in Firebase yet.'
       };
       return messages[error.code] ?? `Could not sign in: ${error.message}`;
@@ -4660,6 +4729,86 @@
       }, showHistoryError);
     }
 
+    async function recordSuccessfulSignIn(user, provider) {
+      try {
+        await addDoc(collection(db, 'adminSignInHistory'), {
+          userId: user.uid,
+          provider,
+          signedInAt: serverTimestamp()
+        });
+        return true;
+      } catch (error) {
+        console.error('Could not record sign-in history:', error);
+        return false;
+      }
+    }
+
+    async function enableAccount(user) {
+      accountCanAccessWebsite = true;
+      listenForHistory(user);
+      try {
+        await setDoc(doc(db, 'users', user.uid), {
+          displayName: user.displayName ?? '',
+          email: user.email ?? '',
+          updatedAt: serverTimestamp()
+        }, { merge: true });
+      } catch (error) {
+        console.error('Unable to save account profile:', error);
+        showAccountMessage(`Could not save your profile: ${error.message}`, 'error');
+      }
+      listenForWebsiteSettings(user);
+    }
+
+    function listenForWebsiteSettings(user) {
+      stopSettingsListener?.();
+      const settingsRef = doc(db, 'adminControl', 'settings');
+      let initialSignoutVersion;
+      stopSettingsListener = onSnapshot(settingsRef, async (snapshot) => {
+        if (currentUser?.uid !== user.uid || !accountCanAccessWebsite) return;
+        const version = snapshot.exists() ? snapshot.get('forceSignoutVersion') ?? 0 : 0;
+        if (initialSignoutVersion === undefined) {
+          initialSignoutVersion = version;
+          return;
+        }
+        if (version !== initialSignoutVersion) {
+          stopSettingsListener?.();
+          await signOut(auth);
+          showAccountMessage('The administrator signed out website sessions. Please sign in again.', 'error');
+        }
+      }, (error) => {
+        console.error('Could not listen for website access settings:', error);
+        showAccountMessage('Your account remains signed in, but the website access service is unavailable.', 'error');
+      });
+    }
+
+    function listenForAccountAccess(user) {
+      stopAccountAccessListener?.();
+      stopAccountAccessListener = onSnapshot(
+        doc(db, 'adminAccountRequests', user.uid),
+        async (snapshot) => {
+          if (currentUser?.uid !== user.uid) return;
+          const requestStatus = snapshot.exists() ? snapshot.get('status') : null;
+          const canAccess = requestStatus === null
+            || requestStatus === 'pending'
+            || requestStatus === 'approved';
+
+          if (!canAccess) {
+            accountCanAccessWebsite = false;
+            stopHistoryListener?.();
+            stopHistoryListener = null;
+            historyList.replaceChildren();
+            showAccountMessage('Website access was revoked by the administrator. You remain signed in, but account data is blocked.', 'error');
+          } else if (!accountCanAccessWebsite) {
+            await enableAccount(user);
+            showAccountMessage('Website access is available for your account.', 'success');
+          }
+        },
+        (error) => {
+          console.error('Could not monitor website account access:', error);
+        }
+      );
+    }
+
     if (!configured) {
       accountSubmit.disabled = true;
       accountReset.disabled = true;
@@ -4682,7 +4831,8 @@
               auth,
               accountRememberMe.checked ? browserLocalPersistence : browserSessionPersistence
             );
-            await signInWithEmailAndPassword(auth, email, password);
+            const credential = await signInWithEmailAndPassword(auth, email, password);
+            const sessionRecorded = await recordSuccessfulSignIn(credential.user, 'Email and password');
             try {
               if (accountRememberMe.checked) {
                 localStorage.setItem(rememberedAccountEmailKey, email);
@@ -4694,7 +4844,10 @@
               showAccountMessage('Signed in, but this browser could not remember your email.', 'error');
               return;
             }
-            showAccountMessage('Signed in. Your video history is saved to this account.', 'success');
+            showAccountMessage(sessionRecorded
+              ? 'Signed in. Your session was recorded.'
+              : 'Signed in, but this session could not be added to Recent sessions. The Firestore database must be created and its rules published.',
+            sessionRecorded ? 'success' : 'error');
           } catch (error) {
             console.error('Website account sign-in failed:', error);
             showAccountMessage(readableSignInError(error), 'error');
@@ -4709,8 +4862,12 @@
           try {
             const provider = new GoogleAuthProvider();
             provider.addScope('profile');
-            await signInWithPopup(auth, provider);
-            showAccountMessage('Signed in with Google. Your profile and video history are ready.', 'success');
+            const credential = await signInWithPopup(auth, provider);
+            const sessionRecorded = await recordSuccessfulSignIn(credential.user, 'Google');
+            showAccountMessage(sessionRecorded
+              ? 'Signed in with Google. Your session was recorded.'
+              : 'Signed in with Google, but this session could not be added to Recent sessions. The Firestore database must be created and its rules published.',
+            sessionRecorded ? 'success' : 'error');
           } catch (error) {
             console.error('Google sign-in failed:', error);
             const messages = {
@@ -4869,6 +5026,19 @@
         });
 
         onAuthStateChanged(auth, async (user) => {
+          stopHistoryListener?.();
+          stopHistoryListener = null;
+          stopAccountAccessListener?.();
+          stopAccountAccessListener = null;
+          stopSettingsListener?.();
+          stopSettingsListener = null;
+          historyList.replaceChildren();
+          accountCanAccessWebsite = false;
+
+          if (user) {
+            accountCanAccessWebsite = true;
+          }
+
           currentUser = user;
           accountProfile.hidden = !user;
           accountForm.hidden = Boolean(user);
@@ -4895,11 +5065,8 @@
             useGooglePhotoButton.hidden = true;
             accountButton.setAttribute('aria-label', 'Sign in');
           }
-          stopHistoryListener?.();
-          stopHistoryListener = null;
-          historyList.replaceChildren();
-
           if (!user) {
+            accountCanAccessWebsite = false;
             accountUser.textContent = '';
             return;
           }
@@ -4907,16 +5074,9 @@
           accountUser.textContent = user.displayName
             ? `${user.displayName} · ${user.email ?? ''}`
             : user.email ?? 'Signed in to your website account';
-          listenForHistory(user);
-          try {
-            await setDoc(doc(db, 'users', user.uid), {
-              displayName: user.displayName ?? '',
-              email: user.email ?? '',
-              updatedAt: serverTimestamp()
-            }, { merge: true });
-          } catch (error) {
-            console.error('Unable to save account profile:', error);
-            showAccountMessage(`Could not save your profile: ${error.message}`, 'error');
+          if (accountCanAccessWebsite) {
+            await enableAccount(user);
+            listenForAccountAccess(user);
           }
         });
 
@@ -4939,6 +5099,10 @@
         }
         if (!currentUser) {
           showWatchMessage('Sign in to save the videos you open from this site.');
+          return;
+        }
+        if (!accountCanAccessWebsite) {
+          showWatchMessage('This account cannot access website history. Contact the administrator if you think this is an error.');
           return;
         }
 
